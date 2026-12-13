@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy — Vistivka</title>
+    <meta
+      name="description"
+      content="What Vistivka does with your data: it stays on your computer and with the services you connect."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131317" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="canonical" href="https://vistivka.github.io/privacy.html" />
+    <script>
+      // Before the first paint, so a chosen theme does not flash the other one.
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28" />Vistivka</a>
+        <nav>
+          <a href="./#features">Features</a>
+          <a href="./#download">Download</a>
+          <a href="https://github.com/vistivka/vistivka">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap doc">
+      <h1>Privacy policy</h1>
+      <p class="small">Last updated: 13 December 2026</p>
+
+      <p>
+        Vistivka is an email, calendar and contacts program that runs on your own computer. It is free software made by
+        the Vistivka project. This policy says what Vistivka does with your data. In short:
+        <strong
+          >your data stays on your computer and with the services you connect; the Vistivka project receives none of
+          it.</strong
+        >
+        If you use AI features, the letters they need go to the AI service you chose, and only from the mailboxes and
+        folders you allow.
+      </p>
+
+      <h2>No server of our own</h2>
+      <p>
+        Vistivka has no accounts, no cloud and no server of its own. It collects no analytics or usage statistics, shows
+        no ads and sends nothing about you to the Vistivka project. It connects only to the servers and services you add
+        to it yourself, and to the few public services listed below.
+      </p>
+
+      <h2>What is kept on your computer</h2>
+      <ul>
+        <li>
+          <strong>Your mail, calendars and contacts</strong>, downloaded from your servers so they open at once and work
+          without the network. They are kept in Vistivka's data folder on your computer (or in another folder you
+          choose) and nowhere else.
+        </li>
+        <li>
+          <strong>Passwords and sign-in tokens</strong>, in your system's keychain (Windows Credential Manager, macOS
+          Keychain or Secret Service on Linux), or sealed with your master password if you set one. They are sent only
+          to the server they belong to.
+        </li>
+        <li><strong>Settings</strong>, such as your mailboxes, rules, templates and notification channels.</li>
+        <li><strong>OpenPGP keys.</strong> Decrypted text of encrypted mail is never saved or indexed.</li>
+      </ul>
+      <p>
+        Removing a mailbox from Vistivka deletes its downloaded mail and its sign-in from your computer. Uninstalling
+        Vistivka and deleting its data folder removes everything it kept.
+      </p>
+
+      <h2>Google user data</h2>
+      <p>
+        When you add a Google account through Google's sign-in, Vistivka asks Google for permission to use these
+        services on your behalf:
+      </p>
+      <ul>
+        <li>
+          <strong>Gmail</strong> (<code>https://mail.google.com/</code>): to download, show, search, send, move, label
+          and delete your mail over IMAP and SMTP, as you do in Vistivka.
+        </li>
+        <li>
+          <strong>Google Calendar</strong> (<code>…/auth/calendar</code>): to show your calendars and to add, change and
+          delete events and answer invitations, as you do in Vistivka. You may untick it on Google's page.
+        </li>
+        <li>
+          <strong>Google Contacts</strong> (<code>…/auth/carddav</code>): to show your contacts and to add, change and
+          delete them, as you do in Vistivka. You may untick it on Google's page.
+        </li>
+        <li><strong>Your email address</strong> (<code>openid email</code>): to know which account was signed in.</li>
+      </ul>
+      <p>
+        This data goes straight between your computer and Google. The Vistivka project never receives it, does not sell
+        it and does not use it for advertising. Vistivka passes it to anyone else only when you tell it to, as described
+        under “Services you connect”. In particular, if you connect an AI service, letters from a Google mailbox go to
+        it like any other mail: only for an AI feature you use, and only from the mailboxes and folders you allow in
+        Settings → AI access. Neither Vistivka nor the Vistivka project uses Google user data to develop, improve or
+        train generalized AI or machine-learning models.
+      </p>
+      <p>
+        Vistivka's use and transfer to any other app of information received from Google APIs will adhere to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy"
+          >Google API Services User Data Policy</a
+        >, including the Limited Use requirements.
+      </p>
+      <p>
+        You can take Vistivka's access away at any time in your Google account, under
+        <a href="https://myaccount.google.com/connections">Third-party apps &amp; services</a>, or by removing the
+        mailbox in Vistivka.
+      </p>
+
+      <h2>Services you connect</h2>
+      <p>These receive data only if you set them up, and only what is described here.</p>
+      <ul>
+        <li>
+          <strong>Your mail, calendar and contact servers</strong> (Gmail, Outlook, Fastmail, iCloud, your own server
+          and others) receive what any mail program sends them: your sign-in, the letters you send and the changes you
+          make.
+        </li>
+        <li>
+          <strong>AI services</strong> you connect receive the text of letters, and of their attachments, only when you
+          ask the AI something, or when an AI feature you turned on runs (AI rules, mail summaries, AI text in
+          notifications). They get mail only from the mailboxes and folders you allow in Settings → AI access, plus a
+          letter you ask about yourself. Vistivka talks to no AI service by itself: only to those you add in Settings →
+          AI connections, with your own account and key. They may be Anthropic, OpenAI, OpenRouter, Ollama or any other
+          service with a compatible API, run by a company or on your own computer; a service such as OpenRouter passes
+          the request on to the company whose model you chose. What each service does with the data is governed by its
+          own terms and privacy policy.
+        </li>
+        <li>
+          <strong>AI programs on your computer</strong> (Claude Desktop, Claude Code, Cursor and other MCP programs)
+          reach your mail through Vistivka's MCP server only if you turn it on. It listens on your computer only, needs
+          a key or your approval, and offers only the mailboxes, folders and actions you allow.
+        </li>
+        <li>
+          <strong>Notification channels</strong> you add (Telegram, Discord, Slack, ntfy, Pushover, Gotify or a webhook)
+          receive the notification text you set up for them, such as the sender and subject of new letters.
+        </li>
+      </ul>
+
+      <h2>Public services Vistivka uses</h2>
+      <ul>
+        <li>
+          <strong>Server settings:</strong> when you add a mailbox, Vistivka may look up the domain of your address in
+          Mozilla's public ISPDB (autoconfig.thunderbird.net), to fill in the server settings.
+        </li>
+        <li>
+          <strong>OpenPGP keys:</strong> to find a correspondent's public key, Vistivka may ask that person's mail
+          domain (Web Key Directory) for it.
+        </li>
+        <li>
+          <strong>Updates:</strong> Vistivka downloads a small file describing the latest release from GitHub, as often
+          as you choose (or never), and the update itself when you install it. Nothing about you is sent with it; GitHub
+          sees the request as it sees any visit.
+        </li>
+        <li>
+          <strong>Pictures in letters:</strong> remote pictures are blocked until you allow them for a letter or a
+          sender; once allowed, the sender's server sees that they were loaded.
+        </li>
+      </ul>
+
+      <h2>This website</h2>
+      <p>
+        This site is hosted by GitHub Pages. It uses no cookies, no analytics and no trackers; it keeps only your light
+        or dark theme choice in your browser. To link the newest files, the download section asks GitHub's public API
+        for the latest release. GitHub may keep its usual server logs.
+      </p>
+
+      <h2>Children</h2>
+      <p>Vistivka is a general-purpose program and is not directed at children.</p>
+
+      <h2>Changes and contact</h2>
+      <p>
+        If this policy changes, the new version is posted on this page with a new date. Questions and requests are
+        welcome as
+        <a href="https://github.com/vistivka/vistivka/issues">issues on GitHub</a>; security problems are reported as
+        described in the project's
+        <a href="https://github.com/vistivka/vistivka/blob/main/SECURITY.md">security policy</a>.
+      </p>
+    </main>
+
+    <footer class="wrap foot">
+      <span
+        ><img src="assets/icon.svg" alt="" width="18" height="18" /> Vistivka · free software under the MIT
+        license</span
+      >
+      <span>
+        <a href="./">Home</a> · <a href="privacy.html">Privacy policy</a> ·
+        <a href="terms.html">Terms</a>
+      </span>
+    </footer>
+  </body>
+</html>

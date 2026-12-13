@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vistivka — a light email client for many mailboxes</title>
+    <meta
+      name="description"
+      content="All your mailboxes in one light, fast window: Gmail, Outlook, Fastmail, iCloud or your own server. Calendars, contacts, OpenPGP, AI you control and an MCP server for AI programs. Free and open source, for Windows, macOS and Linux."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131317" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="canonical" href="https://vistivka.github.io/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vistivka" />
+    <meta property="og:title" content="Vistivka — a light email client for many mailboxes" />
+    <meta
+      property="og:description"
+      content="All your mailboxes in one light, fast window. Free and open source, for Windows, macOS and Linux."
+    />
+    <meta property="og:url" content="https://vistivka.github.io/" />
+    <meta property="og:image" content="https://vistivka.github.io/assets/social-preview.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Before the first paint, so a chosen theme does not flash the other one.
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28" />Vistivka</a>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/vistivka/vistivka">GitHub</a>
+          <button class="theme" id="theme" type="button" aria-label="Dark theme" title="Dark theme">
+            <svg class="light-only" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+            </svg>
+            <svg class="dark-only" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+              />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero solo wrap">
+        <div class="hero-text">
+          <h1>All your mailboxes in one light window</h1>
+          <p class="lead">
+            Gmail, Outlook, Fastmail, iCloud or your own server, ten of them at once. New mail arrives instantly,
+            everything opens without waiting, and nothing is lost when the connection drops.
+          </p>
+          <div class="actions">
+            <a class="button primary" id="download-main" href="#download">Download</a>
+            <a class="button" id="source-main" href="https://github.com/vistivka/vistivka">Source on GitHub</a>
+          </div>
+          <p class="small" id="download-note">Free and open source · Windows, macOS and Linux · 11 languages</p>
+        </div>
+      </section>
+
+      <section class="wrap wide">
+        <img
+          class="light-only"
+          src="assets/main-light.png"
+          width="1440"
+          height="860"
+          alt="The Vistivka window: mailboxes on the left, all inboxes in one list, a letter with a meeting invitation, the sender's mail on the right"
+        />
+        <img
+          class="dark-only"
+          src="assets/main-dark.png"
+          width="1440"
+          height="860"
+          alt="The Vistivka window in the dark theme: mailboxes, all inboxes in one list, a letter with a meeting invitation, the sender's mail"
+        />
+      </section>
+
+      <section id="features" class="wrap">
+        <h2>What it does</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>One inbox for all</h3>
+            <p>
+              Every inbox together, with each mailbox's unread count. Favorites for spam, outbox, unread and flagged
+              mail; each mailbox's folders below.
+            </p>
+          </article>
+          <article class="card">
+            <h3>New mail at once</h3>
+            <p>
+              IMAP IDLE brings new letters the moment they arrive, with a notification on your desktop, or in Telegram,
+              Slack, Discord or ntfy if you like.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Works without the network</h3>
+            <p>
+              Mail is kept on your computer and opens instantly. A letter that cannot go out waits and sends itself;
+              drafts are saved as you type. One data folder holds it all, and moves to another disk or computer.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Search everything</h3>
+            <p>
+              One field finds letters, events, contacts and AI summaries at once, instantly on your computer, and across
+              the whole history on the server with a click.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Calendars and contacts</h3>
+            <p>
+              Google calendars and contacts through the mailbox's own sign-in, CalDAV and CardDAV from Fastmail, iCloud,
+              Nextcloud and others; answer invitations right in the letter.
+            </p>
+          </article>
+          <article class="card">
+            <h3>OpenPGP built in</h3>
+            <p>Encrypt and sign, read encrypted mail, make or import keys. Decrypted text is never stored.</p>
+          </article>
+          <article class="card">
+            <h3>AI, on your terms</h3>
+            <p>
+              Connect Claude, OpenAI, OpenRouter, Ollama or another compatible service: draft replies, chat about a
+              letter, a mailbox or all mail, sort new mail by your rules and get summaries when you want them. A journal
+              shows what AI did, and undoes it.
+            </p>
+          </article>
+          <article class="card">
+            <h3>An MCP server for AI programs</h3>
+            <p>
+              Claude Desktop, Claude Code, Cursor and other MCP programs can search, read and sort your mail through
+              Vistivka: only the folders you allow, never your passwords, and changes wait for your OK if you like.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="window wrap">
+        <h2>Your calendars beside your mail</h2>
+        <p class="section-lead">
+          Day, week, month or a list; repeating events, reminders and invitations. A calendar on your computer, and each
+          mailbox's Google or CalDAV calendars under it: all at once, or one mailbox's with a click.
+        </p>
+        <div class="wide">
+          <img
+            class="light-only"
+            src="assets/cal-light.png"
+            width="1440"
+            height="860"
+            loading="lazy"
+            alt="The Vistivka calendar: a week of meetings, the month and the calendars of each mailbox beside it"
+          />
+          <img
+            class="dark-only"
+            src="assets/cal-dark.png"
+            width="1440"
+            height="860"
+            loading="lazy"
+            alt="The Vistivka calendar in the dark theme: a week of meetings, the month and the calendars of each mailbox beside it"
+          />
+        </div>
+      </section>
+
+      <section id="privacy" class="wrap">
+        <h2>Privacy</h2>
+        <ul class="facts">
+          <li>
+            <strong>No server of its own:</strong> Vistivka talks only to your mail, calendar and contact servers and to
+            the services you connect. It collects nothing.
+          </li>
+          <li>
+            <strong>Passwords</strong> are kept in the system keychain, or sealed with your master password. The
+            interface never sees them.
+          </li>
+          <li>
+            <strong>Tracking pictures</strong> and other remote content stay blocked until you allow them; scripts in
+            letters never run.
+          </li>
+          <li>
+            <strong>AI</strong> gets only the folders you allow, and only for what you asked or turned on. The MCP
+            server for other programs is off until you turn it on, listens on your computer only and can ask before
+            changes.
+          </li>
+          <li><strong>The update check</strong> only downloads a small file from GitHub; nothing about you is sent.</li>
+        </ul>
+        <p class="facts-more">The details are in the <a href="privacy.html">privacy policy</a>.</p>
+      </section>
+
+      <section id="download" class="wrap">
+        <h2>Download</h2>
+        <p class="section-lead" id="release-line">
+          Every file and older version is on the
+          <a href="https://github.com/vistivka/vistivka/releases">releases page</a>.
+        </p>
+        <div class="grid downloads">
+          <article class="card" id="windows">
+            <h3>Windows</h3>
+            <p>Windows 10 and 11. Installs for your user only, without administrator rights.</p>
+            <a class="button primary" data-file="windows" href="https://github.com/vistivka/vistivka/releases/latest"
+              >Installer (.exe)</a
+            >
+            <p class="note">
+              The installer is not code-signed yet, so Windows may say “Windows protected your PC”: choose
+              <b>More info → Run anyway</b>.
+            </p>
+          </article>
+          <article class="card" id="macos">
+            <h3>macOS</h3>
+            <p>One file for Apple silicon and Intel. Open it and drag Vistivka to Applications.</p>
+            <a class="button primary" data-file="macos" href="https://github.com/vistivka/vistivka/releases/latest"
+              >Disk image (.dmg)</a
+            >
+            <p class="note">
+              The app is not notarized by Apple yet: the first time, press
+              <b>Open Anyway</b> in System Settings → Privacy &amp; Security.
+            </p>
+          </article>
+          <article class="card" id="linux">
+            <h3>Linux</h3>
+            <p>x86-64. Pick the file for your distribution.</p>
+            <div class="buttons">
+              <a class="button primary" data-file="deb" href="https://github.com/vistivka/vistivka/releases/latest"
+                >.deb</a
+              >
+              <a class="button primary" data-file="rpm" href="https://github.com/vistivka/vistivka/releases/latest"
+                >.rpm</a
+              >
+              <a class="button primary" data-file="appimage" href="https://github.com/vistivka/vistivka/releases/latest"
+                >AppImage</a
+              >
+            </div>
+            <table class="commands">
+              <tr>
+                <th>Debian, Ubuntu, Mint</th>
+                <td><code>sudo apt install ./Vistivka_*_amd64.deb</code></td>
+              </tr>
+              <tr>
+                <th>Fedora, RHEL</th>
+                <td><code>sudo dnf install ./Vistivka-*.x86_64.rpm</code></td>
+              </tr>
+              <tr>
+                <th>openSUSE</th>
+                <td>
+                  <code>sudo zypper install ./Vistivka-*.x86_64.rpm</code>
+                </td>
+              </tr>
+              <tr>
+                <th>Arch, CachyOS, Manjaro, others</th>
+                <td><code>chmod +x Vistivka_*.AppImage</code>, then run it</td>
+              </tr>
+            </table>
+            <p class="note">
+              The AppImage needs FUSE 2: on Arch and CachyOS,
+              <code>sudo pacman -S fuse2</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span
+        ><img src="assets/icon.svg" alt="" width="18" height="18" /> Vistivka · free software under the MIT
+        license</span
+      >
+      <span>
+        <a href="https://github.com/vistivka/vistivka">Source</a> ·
+        <a href="https://github.com/vistivka/vistivka/issues/new/choose">Report a problem</a>
+        ·
+        <a href="https://github.com/vistivka/vistivka/blob/main/CHANGELOG.md">What's new</a>
+        · <a href="privacy.html">Privacy policy</a> ·
+        <a href="terms.html">Terms</a>
+      </span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,466 @@
+/* The theme follows the system until the visitor picks one with the button:
+   then <html data-theme="light|dark"> (main.js keeps it in localStorage). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f6f8, #131317);
+  --bg-elev: light-dark(#ffffff, #1c1c22);
+  --bg-soft: light-dark(#eeeef2, #24242b);
+  --text: light-dark(#1b1b20, #f1f1f4);
+  --text-dim: light-dark(#5d5d68, #a2a2ad);
+  --border: light-dark(#e2e2e9, #2c2c35);
+  --accent: light-dark(#1d4ed8, #4f9dff);
+  --accent-text: #ffffff;
+  --gradient: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+  --radius: 14px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Things drawn twice, once per theme: screenshots, the theme button's icon. */
+.dark-only {
+  display: none !important;
+}
+:root[data-theme="dark"] .dark-only {
+  display: block !important;
+}
+:root[data-theme="dark"] .light-only {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .dark-only {
+    display: block !important;
+  }
+  :root:not([data-theme]) .light-only {
+    display: none !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.6 "Segoe UI Variable Text",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: clamp(38px, 5.4vw, 60px);
+  margin: 0 0 20px;
+}
+h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  margin: 0 0 12px;
+}
+h3 {
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+section {
+  padding: 56px 0;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--bg-elev);
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-soft);
+  font:
+    0.86em/1.5 ui-monospace,
+    "Cascadia Code",
+    Consolas,
+    monospace;
+}
+
+/* ---------- top bar ---------- */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+}
+.brand:hover {
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 15px;
+}
+.theme {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: -6px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.theme:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+.theme:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+nav a {
+  color: var(--text-dim);
+}
+nav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  padding-top: 72px;
+}
+.hero h1 {
+  background: linear-gradient(120deg, var(--text) 55%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead {
+  font-size: 20px;
+  color: var(--text-dim);
+  margin: 0 0 28px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.small {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.hero-shot {
+  justify-self: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 16px;
+}
+.button:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+.button.primary {
+  border-color: transparent;
+  background: var(--gradient);
+  color: var(--accent-text);
+  box-shadow: 0 6px 20px -8px rgba(29, 78, 216, 0.6);
+}
+.button.primary:hover {
+  filter: brightness(1.06);
+}
+
+/* ---------- screenshots ---------- */
+
+.shot {
+  display: block;
+  min-width: 0;
+}
+.shot img {
+  display: block;
+}
+.window {
+  text-align: center;
+}
+.window .shot img {
+  margin: 28px auto 0;
+}
+.section-lead {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--text-dim);
+}
+#download .section-lead {
+  margin: 0 0 24px;
+}
+
+/* ---------- cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.card {
+  padding: 22px 22px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+.card p {
+  margin: 0 0 12px;
+  color: var(--text-dim);
+  font-size: 16px;
+}
+.card.yours {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.card .note {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.facts {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  max-width: 820px;
+}
+.facts li {
+  padding-left: 26px;
+  position: relative;
+  color: var(--text-dim);
+}
+.facts li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gradient);
+}
+.facts strong {
+  color: var(--text);
+}
+.facts-more {
+  margin: 16px 0 0;
+  color: var(--text-dim);
+}
+
+/* ---------- downloads ---------- */
+
+/* One system to a row: Linux's table of commands needs the width, and the three read alike. */
+.downloads {
+  grid-template-columns: 1fr;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.commands {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.commands th,
+.commands td {
+  padding: 8px 10px 8px 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.commands th {
+  width: 34%;
+  font-weight: 600;
+}
+
+/* ---------- footer ---------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 44px;
+  }
+  nav a[href^="#"] {
+    display: none;
+  }
+  .commands th {
+    width: auto;
+    display: block;
+    padding-bottom: 0;
+  }
+  .commands td {
+    display: block;
+    border-top: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Vistivka: a wide window instead of a popup ---------- */
+
+.hero.solo {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+  padding-bottom: 8px;
+}
+.hero.solo .lead {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero.solo .actions {
+  justify-content: center;
+}
+.wide img {
+  width: 100%;
+  max-width: 1080px;
+  height: auto;
+  margin: 28px auto 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.45);
+}
+
+/* The privacy policy and the terms: one column of text. */
+.doc {
+  max-width: 760px;
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+.doc h1 {
+  font-size: clamp(30px, 4vw, 40px);
+  margin: 0 0 4px;
+}
+.doc h2 {
+  font-size: 22px;
+  margin: 36px 0 8px;
+}
+.doc ul {
+  padding-left: 22px;
+}
+.doc li + li {
+  margin-top: 8px;
+}
+.doc code {
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
